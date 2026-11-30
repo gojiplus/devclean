@@ -23,7 +23,7 @@ classifiers = [
     "Topic :: Utilities",
 ]
 dependencies = [
-    "typer>=0.29.1",
+    "typer>=0.29.2",
     "rich>=13.8.0",
     "tomlkit>=0.15.2",
 ]
@@ -32,7 +32,7 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
     "pytest-cov>=4.0.0",
-    "ruff>=0.17.5",
+    "ruff>=0.17.6",
     "pre-commit>=4.7.0",
     "pyright>=1.1.414",
     "pydoclint>=0.12.0",
@@ -41,7 +41,7 @@ test = [
     "pytest>=9.2.0",
     "pytest-cov>=4.0.0",
 ]
-docs = ["sphinx>=8", "furo", "myst-parser", "sphinx-copybutton", "py-canon @ git+https://github.com/gojiplus/py-canon@v1"]
+docs = ["sphinx>=9.2.0", "furo", "myst-parser", "sphinx-copybutton", "py-canon @ git+https://github.com/gojiplus/py-canon@v1"]
 
 [project.urls]
 Homepage = "https://github.com/gojiplus/devclean"
