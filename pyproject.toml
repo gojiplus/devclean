@@ -23,9 +23,9 @@ classifiers = [
     "Topic :: Utilities",
 ]
 dependencies = [
-    "typer>=0.29.2",
+    "typer>=0.29.3",
     "rich>=13.8.0",
-    "tomlkit>=0.15.2",
+    "tomlkit>=0.15.3",
 ]
 
 [dependency-groups]
