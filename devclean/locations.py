@@ -23,7 +23,7 @@ def temporary_roots() -> list[Path]:
     for candidate in candidates:
         try:
             resolved = candidate.expanduser().resolve()
-        except (OSError, RuntimeError):
+        except OSError, RuntimeError:
             continue
         if resolved not in seen:
             seen.add(resolved)
