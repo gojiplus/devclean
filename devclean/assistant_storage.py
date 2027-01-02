@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .candidates import Candidate, Tier
 from .codex_releases import release_layout
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from pathlib import Path
 
 _STORAGE = (
     (".codex/sessions", "history", "Codex session transcripts"),
@@ -85,7 +88,7 @@ def find_assistant_storage(
 
     try:
         current, versions = release_layout(home)
-    except (OSError, RuntimeError, ValueError):
+    except OSError, RuntimeError, ValueError:
         return candidates
     for version in versions:
         if (

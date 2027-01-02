@@ -64,7 +64,7 @@ def protected_paths(extra: list[str] | None = None) -> list[Path]:
     for candidate in extra or []:
         try:
             paths.append(Path(candidate).expanduser().resolve())
-        except (OSError, RuntimeError, ValueError):
+        except OSError, RuntimeError, ValueError:
             continue
 
     return paths
@@ -103,7 +103,7 @@ def assert_safe_to_delete(
     for raw_path in extra_protected or []:
         try:
             protected = Path(raw_path).expanduser().resolve()
-        except (OSError, RuntimeError, ValueError):
+        except OSError, RuntimeError, ValueError:
             continue
         if resolved.is_relative_to(protected) or protected.is_relative_to(resolved):
             raise UnsafePathError(
@@ -155,6 +155,6 @@ def is_safe_to_delete(
     """Boolean form of :func:`assert_safe_to_delete`."""
     try:
         assert_safe_to_delete(path, extra_protected, require_depth)
-    except (UnsafePathError, PathNotFoundError):
+    except UnsafePathError, PathNotFoundError:
         return False
     return True

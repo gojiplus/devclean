@@ -306,7 +306,7 @@ def _path_in_use(path: Path) -> bool | None:
             text=True,
             timeout=10,
         )
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return None
     return len(result.stdout.splitlines()) > 1
 
@@ -355,7 +355,7 @@ def _find_obsolete_vscode_extensions(
     extensions = paths.home / ".vscode/extensions"
     try:
         obsolete = json.loads((extensions / ".obsolete").read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except OSError, json.JSONDecodeError:
         return []
     if not isinstance(obsolete, dict):
         return []

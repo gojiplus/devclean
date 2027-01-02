@@ -13,9 +13,9 @@ import shutil
 import stat
 import subprocess
 from collections import defaultdict
-from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .assistant_storage import find_assistant_storage
 from .candidates import Candidate, Tier, footprint_bytes
@@ -36,6 +36,9 @@ from .probes import (
     recovery_evidence,
 )
 from .system_artifacts import find_system_artifacts
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
 
 
 @dataclass
@@ -226,7 +229,7 @@ def _find_named_dirs(
             text=True,
             timeout=timeout,
         )
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return []
     return [Path(line) for line in result.stdout.splitlines() if line]
 
@@ -337,7 +340,7 @@ def scan_known_cruft(home: Path, min_size_mb: int = 100) -> list[Candidate]:
     for pattern in CRUFT_PATTERNS:
         try:
             candidate = _scan_pattern(pattern, home, min_size_mb)
-        except (ScanError, ScanTimeoutError):
+        except ScanError, ScanTimeoutError:
             continue
         if candidate is not None:
             candidates.append(candidate)
@@ -418,7 +421,7 @@ def find_venvs(
     for venv_path in source.virtualenvs:
         try:
             size = get_dir_size(venv_path, timeout=10)
-        except (ScanError, ScanTimeoutError):
+        except ScanError, ScanTimeoutError:
             continue
         if size is None or size < min_size_mb * 1024 * 1024:
             continue
@@ -463,7 +466,7 @@ def find_node_modules(
             continue
         try:
             size = get_dir_size(nm_path, timeout=10)
-        except (ScanError, ScanTimeoutError):
+        except ScanError, ScanTimeoutError:
             continue
         if size is None or size < min_size_mb * 1024 * 1024:
             continue
@@ -563,7 +566,7 @@ def find_probed_project_dirs(
 
             try:
                 size = get_dir_size(path, timeout=10)
-            except (ScanError, ScanTimeoutError):
+            except ScanError, ScanTimeoutError:
                 continue
             if size is None or size < min_size_mb * 1024 * 1024:
                 continue
@@ -624,7 +627,7 @@ def _get_dir_sizes(paths: list[Path], timeout: int = 60) -> dict[Path, int]:
             text=True,
             timeout=timeout,
         )
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return {}
 
     sizes: dict[Path, int] = {}
@@ -632,7 +635,7 @@ def _get_dir_sizes(paths: list[Path], timeout: int = 60) -> dict[Path, int]:
         try:
             size_kb, raw_path = line.split(maxsplit=1)
             sizes[Path(raw_path)] = int(size_kb) * 1024
-        except (ValueError, IndexError):
+        except ValueError, IndexError:
             continue
     return sizes
 

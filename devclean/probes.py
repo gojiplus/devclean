@@ -174,7 +174,7 @@ def inspect_environment(
                 timeout=30,
                 check=True,
             )
-        except (OSError, subprocess.SubprocessError):
+        except OSError, subprocess.SubprocessError:
             concerns.append("could not verify whether Git tracks environment files")
         else:
             if tracked.stdout:
@@ -213,7 +213,7 @@ def is_gitignored(path: Path) -> bool:
             capture_output=True,
             timeout=10,
         )
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return False
     return result.returncode == 0
 
